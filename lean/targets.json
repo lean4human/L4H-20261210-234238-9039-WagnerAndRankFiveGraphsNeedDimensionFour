@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-234238-9039-WagnerAndRankFiveGraphsNeedDimensionFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that, for each $G\\in\\{W,G_5\\}$, the independence number is $\\alpha(G)=3$ and every real realization in every dimension $d\\le 3$ satisfies\n$$\nS_v(\\psi)\\le 3\\|\\psi\\|^2\\qquad\\text{for every }\\psi\\in\\mathbb R^d.\n$$\nShow that the score $3$ is attained by a realization and a unit state in dimension $3$, so $\\eta_3(G)=3$. Show that some real realization and unit state in dimension $4$ give a score strictly greater than $3$, so $\\eta_4(G)>3$ and $d^\\ast(G)=4$.",
+          "title": "Minimum contextuality dimension of the Wagner and rank-five eight-vertex graphs",
+          "value": "Certifies the two daggered entries of the paper’s dimension classification by proving the sharp real qutrit bound and giving real four-dimensional violations."
+        },
+        "zh": {
+          "statement": "证明对每张图 $G\\in\\{W,G_5\\}$，其独立数为 $\\alpha(G)=3$，且在任意维数 $d\\le 3$ 中，每种实向量实现都满足\n$$\nS_v(\\psi)\\le 3\\|\\psi\\|^2\\qquad\\text{对每个 }\\psi\\in\\mathbb R^d\\text{ 都成立}.\n$$\n证明在 $3$ 维中，存在实现和单位态使得分恰为 $3$，从而 $\\eta_3(G)=3$。再证明在 $4$ 维中，存在实向量实现和单位态使得分严格大于 $3$，从而 $\\eta_4(G)>3$ 且 $d^\\ast(G)=4$。",
+          "title": "Wagner 图与排名第五的八顶点图出现语境性违背的最小维数",
+          "value": "证明实三维的最优上界，并给出实四维的违背见证，从而严格确定论文维数分类中带匕首标记的两项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Uğur Tamer",
+          "Berke Ünal",
+          "Alper Dizdar",
+          "Zafer Gedik",
+          "Özgür E. Müstecaplıoğlu"
+        ],
+        "locator": "Section IV D, pages seven and eight, the Wagner graph upper bound question. Appendix B, subsections two and three, table V part a and table VI on page fifteen, dagger markers and edges for ranks three and five. Section II B, equations thirteen and twenty-five on pages three and four, definitions. Table I on page six, independence numbers.",
+        "path": "README.md",
+        "prior_credit": "Tamer and coauthors explicitly call for the Wagner graph upper bound in section IV D and flag the same missing bound for the graph ranked fifth in table V part a. The fixed Trureturing Lean declaration proves the bounds for both graphs.",
+        "revision": "e2cd5211900ae522acb59afb6addc29059e961bc",
+        "sha256": "c156081c9bff9d1810eb2dbbb1fdda6f060c073ab5c250a3125d2c315115085a"
+      },
+      "state": "preparing",
+      "target_digest": "fe597c33ab99ba1ac8ac796062f76b6735ba482b0b583086a61ba776e5739acd"
+    }
+  }
 }
