@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Both graphs are simple and undirected on $\\{0,1,\\ldots,7\\}$. Let $W$ be the Wagner graph of rank 3 and $G_5$ the graph of rank 5 in Table VI. Each pair below denotes an undirected edge.\n\n$$\n\\begin{aligned}\nE(W)&=\\{(0,1),(1,2),(2,3),(3,4),(4,5),(5,6),\\\\\n    &\\qquad (6,7),(7,0),(0,4),(1,5),(2,6),(3,7)\\},\\\\\nE(G_5)&=\\{(0,3),(0,5),(1,4),(1,5),(1,6),(2,5),\\\\\n      &\\qquad (2,6),(2,7),(3,6),(3,7),(4,7),(5,7)\\}.\n\\end{aligned}\n$$",
+      "id": "graphs",
+      "lean_fragment": "let Vertex := Fin 8\n  let Space := fun d : ℕ => EuclideanSpace ℝ (Fin d)\n  let fromEdges := fun (edges : Finset (Vertex × Vertex)) =>\n    SimpleGraph.fromRel (fun i j => (i, j) ∈ edges)\n  let wagner := fromEdges\n    {(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 0),\n     (0, 4), (1, 5), (2, 6), (3, 7)}\n  let rankFive := fromEdges\n    {(0, 3), (0, 5), (1, 4), (1, 5), (1, 6), (2, 5), (2, 6), (2, 7),\n     (3, 6), (3, 7), (4, 7), (5, 7)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $d\\in\\mathbb N$, a realization is a family $(v_i)_{i=0}^{7}$ in $\\mathbb R^d$ with $\\|v_i\\|=1$ for every vertex and $\\langle v_i,v_j\\rangle=0$ on every edge. Vectors at nonadjacent vertices may coincide and need not be orthogonal.",
+      "id": "realization",
+      "lean_fragment": "let realizes := fun (d : ℕ) (G : SimpleGraph Vertex) (v : Vertex → Space d) =>\n    (∀ i, ‖v i‖ = 1) ∧\n    (∀ i j, G.Adj i j → @Inner.inner ℝ (Space d) inferInstance (v i) (v j) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\psi\\in\\mathbb R^d$, let $S_v(\\psi)=\\sum_{i=0}^{7}\\langle\\psi,v_i\\rangle^2$.",
+      "id": "score",
+      "lean_fragment": "let score := fun (d : ℕ) (v : Vertex → Space d) (ψ : Space d) =>\n    Finset.sum (Finset.univ : Finset Vertex)\n      (fun i => (@Inner.inner ℝ (Space d) inferInstance ψ (v i)) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In a dimension admitting a realization, $\\eta_d(G)$ is the supremum of $S_v(\\psi)$ over realizations and unit $\\psi$. By the Rayleigh quotient this is the dimension-restricted value in Eq. (13).",
+      "id": "dimension-restricted-value",
+      "lean_fragment": "let unitScores := fun (G : SimpleGraph Vertex) (d : ℕ) =>\n    {t : ℝ | ∃ v : Vertex → Space d, realizes d G v ∧\n      ∃ ψ : Space d, ‖ψ‖ = 1 ∧ score d v ψ = t}\n  let eta := fun (G : SimpleGraph Vertex) (d : ℕ) => sSup (unitScores G d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that, for each $G\\in\\{W,G_5\\}$, the independence number is $\\alpha(G)=3$",
+      "id": "independence-number",
+      "lean_fragment": "G.indepNum = 3 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every real realization in every dimension $d\\le 3$ satisfies\n$$\nS_v(\\psi)\\le 3\\|\\psi\\|^2\\qquad\\text{for every }\\psi\\in\\mathbb R^d.\n$$",
+      "id": "upper-bound-through-three",
+      "lean_fragment": "(∀ d : ℕ, d ≤ 3 → ∀ v : Vertex → Space d, realizes d G v →\n      ∀ ψ : Space d, score d v ψ ≤ 3 * ‖ψ‖ ^ 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the score $3$ is attained by a realization and a unit state in dimension $3$, so $\\eta_3(G)=3$.",
+      "id": "three-dimensional-attainment",
+      "lean_fragment": "IsGreatest (unitScores G 3) 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the score $3$ is attained by a realization and a unit state in dimension $3$, so $\\eta_3(G)=3$.",
+      "id": "exact-qutrit-value",
+      "lean_fragment": "IsGreatest (unitScores G 3) 3 ∧ eta G 3 = 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that some real realization and unit state in dimension $4$ give a score strictly greater than $3$, so $\\eta_4(G)>3$ and $d^\\ast(G)=4$.",
+      "id": "four-dimensional-violation",
+      "lean_fragment": "3 < eta G 4 ∧\n    IsLeast {d : ℕ | hasViolation G d} 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $d^\\ast(G)$ as the least dimension admitting a realization and a unit $\\psi$ with $S_v(\\psi)>\\alpha(G)$.",
+      "id": "least-violation-dimension",
+      "lean_fragment": "let hasViolation := fun (G : SimpleGraph Vertex) (d : ℕ) =>\n    ∃ v : Vertex → Space d, realizes d G v ∧\n      ∃ ψ : Space d, ‖ψ‖ = 1 ∧ (G.indepNum : ℝ) < score d v ψ\n  let settled := fun G : SimpleGraph Vertex =>\n    G.indepNum = 3 ∧\n    (∀ d : ℕ, d ≤ 3 → ∀ v : Vertex → Space d, realizes d G v →\n      ∀ ψ : Space d, score d v ψ ≤ 3 * ‖ψ‖ ^ 2) ∧\n    IsGreatest (unitScores G 3) 3 ∧ eta G 3 = 3 ∧ 3 < eta G 4 ∧\n    IsLeast {d : ℕ | hasViolation G d} 4",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e2cd5211900ae522acb59afb6addc29059e961bc",
+  "reading": {
+    "en": {
+      "contribution": "For each graph the target gives the independence number, the sharp bound of three through dimension three, exact attainment there and a strict violation in dimension four. It identifies four as the first violating dimension.",
+      "credit": "Uğur Tamer, Berke Ünal, Alper Dizdar, Zafer Gedik and Özgür E. Müstecaplıoğlu identify the Wagner upper-bound question and the corresponding gap for the fifth-ranked graph. Trureturing later records a Lean proof for both graphs.",
+      "motivation": "Determine whether these two eight-vertex contextuality witnesses can violate their classical bound in a real three-dimensional realization and establish the first dimension in which they do.",
+      "statement": "Prove that, for each $G\\in\\{W,G_5\\}$, the independence number is $\\alpha(G)=3$ and every real realization in every dimension $d\\le 3$ satisfies\n$$\nS_v(\\psi)\\le 3\\|\\psi\\|^2\\qquad\\text{for every }\\psi\\in\\mathbb R^d.\n$$\nShow that the score $3$ is attained by a realization and a unit state in dimension $3$, so $\\eta_3(G)=3$. Show that some real realization and unit state in dimension $4$ give a score strictly greater than $3$, so $\\eta_4(G)>3$ and $d^\\ast(G)=4$.",
+      "title": "Minimum contextuality dimension of the Wagner and rank-five eight-vertex graphs"
+    },
+    "zh": {
+      "contribution": "对两张图分别确定独立数为三，证明至多三维的得分上界和三维取等，给出四维严格违背的见证，并确定最小违背维数为四。",
+      "credit": "Uğur Tamer、Berke Ünal、Alper Dizdar、Zafer Gedik 和 Özgür E. Müstecaplıoğlu 提出 Wagner 图的上界问题，并在表中指出排名第五的图也缺少严格三维上界。Trureturing 后续登记了覆盖两张图的 Lean 证明。",
+      "motivation": "确定两张八顶点图的实三维实现能否让语境性得分超过经典上界，并严格确定首次发生违背的维数。",
+      "statement": "证明对每张图 $G\\in\\{W,G_5\\}$，其独立数为 $\\alpha(G)=3$，且在任意维数 $d\\le 3$ 中，每种实向量实现都满足\n$$\nS_v(\\psi)\\le 3\\|\\psi\\|^2\\qquad\\text{对每个 }\\psi\\in\\mathbb R^d\\text{ 都成立}.\n$$\n证明在 $3$ 维中，存在实现和单位态使得分恰为 $3$，从而 $\\eta_3(G)=3$。再证明在 $4$ 维中，存在实向量实现和单位态使得分严格大于 $3$，从而 $\\eta_4(G)>3$ 且 $d^\\ast(G)=4$。",
+      "title": "Wagner 图与排名第五的八顶点图出现语境性违背的最小维数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-234238-9039-WagnerAndRankFiveGraphsNeedDimensionFour",
+  "review_scope": {
+    "boundary_cases": "The zero state has zero score. Dimension zero admits no realization. The bound includes dimension three and equality at three is nonviolating.",
+    "correspondence": {
+      "conclusion": "Both graphs have independence number three, a homogeneous upper bound through dimension three, an attained qutrit value of three, a strict four-dimensional violation and least violation dimension four.",
+      "correspondence": "The frozen target applies all conclusions to each labeled graph. Greatestness gives attainment and leastness gives the four-dimensional witness and minimality.",
+      "definitions": "Equations twelve and thirteen give the best real unit-state score via the Rayleigh quotient. Equation twenty-five gives the first strict violation dimension and Table VI fixes the edge lists.",
+      "hypotheses": "Each vertex receives a real unit vector and every edge requires orthogonality. Nonadjacent pairs have no additional constraints.",
+      "reviewer": "site-review-hbXUc9xtNS5N4ELQoGWHW-ywDxCN4q53bFbCOagi0yo",
+      "scope": "The target resolves the two daggered real upper-bound cases from the original paper. Ranks two and four give separate numerical observations about different graphs.",
+      "source_statement": "Section IV D calls for a Wagner three-dimensional upper bound. The Table V part a dagger explicitly identifies the same gap for rank five."
+    },
+    "dependencies": "The source correspondence uses the Rayleigh quotient, quadratic homogeneity and the equivalence between a strict supremum threshold and some attained score above the threshold in the bounded score set.",
+    "domains": "Vertices have eight finite labels and dimensions are natural numbers. The common Euclidean space is real, and attainment and violation each require a norm-one state.",
+    "nonvacuity": "Greatest-element membership gives a score of three in dimension three, and least-element membership gives a strictly violating unit-state score in dimension four for each graph.",
+    "preparer": "site-publication-e2cd5211900ae522acb59afb6addc29059e961bc",
+    "reviewer": "site-review-hbXUc9xtNS5N4ELQoGWHW-ywDxCN4q53bFbCOagi0yo",
+    "source_sha256": "c156081c9bff9d1810eb2dbbb1fdda6f060c073ab5c250a3125d2c315115085a",
+    "target_digest": "fe597c33ab99ba1ac8ac796062f76b6735ba482b0b583086a61ba776e5739acd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Uğur Tamer",
+      "Berke Ünal",
+      "Alper Dizdar",
+      "Zafer Gedik",
+      "Özgür E. Müstecaplıoğlu"
+    ],
+    "locator": "Section IV D, pages seven and eight, the Wagner graph upper bound question. Appendix B, subsections two and three, table V part a and table VI on page fifteen, dagger markers and edges for ranks three and five. Section II B, equations thirteen and twenty-five on pages three and four, definitions. Table I on page six, independence numbers.",
+    "path": "README.md",
+    "prior_credit": "Tamer and coauthors explicitly call for the Wagner graph upper bound in section IV D and flag the same missing bound for the graph ranked fifth in table V part a. The fixed Trureturing Lean declaration proves the bounds for both graphs.",
+    "revision": "e2cd5211900ae522acb59afb6addc29059e961bc",
+    "sha256": "c156081c9bff9d1810eb2dbbb1fdda6f060c073ab5c250a3125d2c315115085a"
+  },
+  "source_digest": "c156081c9bff9d1810eb2dbbb1fdda6f060c073ab5c250a3125d2c315115085a",
+  "sources": {
+    "README.md": {
+      "sha256": "c156081c9bff9d1810eb2dbbb1fdda6f060c073ab5c250a3125d2c315115085a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.Combinatorics.SimpleGraph.Clique\n\ndef wishpool_target_prop : Prop :=\n  let Vertex := Fin 8\n  let Space := fun d : ℕ => EuclideanSpace ℝ (Fin d)\n  let fromEdges := fun (edges : Finset (Vertex × Vertex)) =>\n    SimpleGraph.fromRel (fun i j => (i, j) ∈ edges)\n  let wagner := fromEdges\n    {(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 0),\n     (0, 4), (1, 5), (2, 6), (3, 7)}\n  let rankFive := fromEdges\n    {(0, 3), (0, 5), (1, 4), (1, 5), (1, 6), (2, 5), (2, 6), (2, 7),\n     (3, 6), (3, 7), (4, 7), (5, 7)}\n  let realizes := fun (d : ℕ) (G : SimpleGraph Vertex) (v : Vertex → Space d) =>\n    (∀ i, ‖v i‖ = 1) ∧\n    (∀ i j, G.Adj i j → @Inner.inner ℝ (Space d) inferInstance (v i) (v j) = 0)\n  let score := fun (d : ℕ) (v : Vertex → Space d) (ψ : Space d) =>\n    Finset.sum (Finset.univ : Finset Vertex)\n      (fun i => (@Inner.inner ℝ (Space d) inferInstance ψ (v i)) ^ 2)\n  let unitScores := fun (G : SimpleGraph Vertex) (d : ℕ) =>\n    {t : ℝ | ∃ v : Vertex → Space d, realizes d G v ∧\n      ∃ ψ : Space d, ‖ψ‖ = 1 ∧ score d v ψ = t}\n  let eta := fun (G : SimpleGraph Vertex) (d : ℕ) => sSup (unitScores G d)\n  let hasViolation := fun (G : SimpleGraph Vertex) (d : ℕ) =>\n    ∃ v : Vertex → Space d, realizes d G v ∧\n      ∃ ψ : Space d, ‖ψ‖ = 1 ∧ (G.indepNum : ℝ) < score d v ψ\n  let settled := fun G : SimpleGraph Vertex =>\n    G.indepNum = 3 ∧\n    (∀ d : ℕ, d ≤ 3 → ∀ v : Vertex → Space d, realizes d G v →\n      ∀ ψ : Space d, score d v ψ ≤ 3 * ‖ψ‖ ^ 2) ∧\n    IsGreatest (unitScores G 3) 3 ∧ eta G 3 = 3 ∧ 3 < eta G 4 ∧\n    IsLeast {d : ℕ | hasViolation G d} 4\n  settled wagner ∧ settled rankFive\n",
+    "state": "preparing",
+    "target_digest": "fe597c33ab99ba1ac8ac796062f76b6735ba482b0b583086a61ba776e5739acd"
+  },
+  "target_id": "proposition"
+}

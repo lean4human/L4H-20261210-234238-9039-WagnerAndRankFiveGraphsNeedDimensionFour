@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The ordered pair from seven to zero closes the Wagner cycle as an undirected edge.",
+      "clause": "graphs",
+      "conclusion": "The two resulting adjacencies match the twelve edges in each respective Table VI row.",
+      "definitions": "The finite vertex type supplies the labels and the graph constructor symmetrizes the listed pairs.",
+      "dependencies": "The graph constructor makes adjacency irreflexive and symmetric.",
+      "hypotheses": "Each listed pair joins distinct vertices in the given vertex set.",
+      "nonvacuity": "Both edge lists contain twelve distinct undirected pairs and each graph has eight vertices.",
+      "quantifiers": "The conjunction concerns both specified graphs on all eight vertex labels.",
+      "scope_and_credit": "Table VI gives the two edge lists and identifies their corresponding ranks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nonadjacent vertices may have identical vectors or an arbitrary inner product.",
+      "clause": "realization",
+      "conclusion": "The constraints reproduce the feasible real vector assignments in equation thirteen.",
+      "definitions": "All vectors belong to the real Euclidean space with the specified dimension.",
+      "dependencies": "The graph adjacency and real Euclidean norm and inner product give the two conditions.",
+      "hypotheses": "Every vector has norm one and the inner product on each edge vanishes.",
+      "nonvacuity": "The dimension-three attainment and dimension-four violation clauses supply realizations.",
+      "quantifiers": "For any fixed natural dimension a realization gives one vector to every vertex.",
+      "scope_and_credit": "Equation thirteen is the source of these orthogonal representation constraints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero state gives zero and real rescaling multiplies the score by the square of the scale.",
+      "clause": "score",
+      "conclusion": "On unit states the sum equals the expectation of the sum of the eight rank-one projectors.",
+      "definitions": "Each of the eight terms is the square of the real inner product with one vertex vector.",
+      "dependencies": "The finite sum over the vertex type includes each of the eight terms exactly once.",
+      "hypotheses": "The score is defined for every assignment, and the bound and witness clauses separately require realizations.",
+      "nonvacuity": "The attained score at dimension three gives a unit-state example for each graph.",
+      "quantifiers": "The score applies to every state vector in the common ambient space and sums over all vertices.",
+      "scope_and_credit": "Equations twelve and thirteen provide the projector and top-eigenvalue formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target asserts values only for dimensions three and four, where witnesses exist.",
+      "clause": "dimension-restricted-value",
+      "conclusion": "This supremum agrees with the maximum in equation thirteen whenever a realization exists.",
+      "definitions": "The dimension-restricted value is the supremum of this set of actual scores.",
+      "dependencies": "The Rayleigh quotient gives the top eigenvalue, and the nonempty feasible unit-vector assignments form a closed subset of a finite product of spheres.",
+      "hypotheses": "Membership requires a realizing family and a norm-one state in the same real space.",
+      "nonvacuity": "Greatestness and least-violation membership supply unit scores in dimensions three and four.",
+      "quantifiers": "For each graph and dimension the score set ranges over every realization and every unit state.",
+      "scope_and_credit": "The real dimension-restricted value comes from section two part B of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The independence number is independent of dimension and gives the threshold for strict violation.",
+      "clause": "independence-number",
+      "conclusion": "Each graph has independence number equal to three.",
+      "definitions": "The independence number is the maximum cardinality of a vertex set with no adjacency.",
+      "dependencies": "The equality uses the finite graph independence number for the specified edge relation.",
+      "hypotheses": "The finite simple graph for this equality is the same graph used in its realizations.",
+      "nonvacuity": "The family of independent sets is finite and includes the empty set.",
+      "quantifiers": "The equality is separately required for each of the two fixed graphs.",
+      "scope_and_credit": "Table I on page six reports independence number three for both ranks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero state gives equality. Dimension zero has no realization because all vertex norms would be zero.",
+      "clause": "upper-bound-through-three",
+      "conclusion": "The score is at most three times the squared norm, yielding the upper bound of three on unit states.",
+      "definitions": "The upper bound is three times the squared state norm and uses the eight-term overlap score.",
+      "dependencies": "Homogeneity extends the unit-state bound to all states, and isometric embedding into dimension three covers the lower dimensions.",
+      "hypotheses": "The sole conditions are the dimension bound and the real realization constraints.",
+      "nonvacuity": "Dimension three has an attaining realization and unit state in both cases.",
+      "quantifiers": "For both graphs the bound quantifies over all natural dimensions at most three, all realizations and all states.",
+      "scope_and_credit": "Section IV D requests this bound for Wagner, and the dagger on rank five in Table V part a identifies the other missing bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality occurs on a unit state, so the zero state cannot be an attaining witness.",
+      "clause": "three-dimensional-attainment",
+      "conclusion": "The witness attains score three and the universal bound supplies the upper half of greatestness.",
+      "definitions": "Greatestness says that three belongs to the unit-score set and bounds it above.",
+      "dependencies": "This uses the unit-score set and the universal bound specialized to dimension three and unit norm.",
+      "hypotheses": "The witness family realizes the graph in real dimension three and the state has norm one.",
+      "nonvacuity": "Greatestness requires membership and thus makes the unit-score set nonempty for both graphs.",
+      "quantifiers": "For each graph there exist a realization and a unit state at the fixed dimension three.",
+      "scope_and_credit": "The value three is numerical in Table V part a and exact attainment is supplied by the fixed Trureturing proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak upper bound allows equality and the attaining witness forces it.",
+      "clause": "exact-qutrit-value",
+      "conclusion": "The supremum is exactly three for each graph.",
+      "definitions": "Eta is the real supremum of the associated set of unit-state scores.",
+      "dependencies": "The supremum of a real set possessing a greatest element equals that element.",
+      "hypotheses": "Attainment provides a member equal to three and the upper bound applies to every member.",
+      "nonvacuity": "The three-dimensional score set contains three, and the universal bound makes it bounded above.",
+      "quantifiers": "The value equality holds separately for both graphs at dimension three.",
+      "scope_and_credit": "The fixed Trureturing result certifies the two numerical entries in Table V part a.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A score equal to three is nonviolating, and the conclusion requires only a strict inequality for the optimum.",
+      "clause": "four-dimensional-violation",
+      "conclusion": "The target includes a strict supremum bound and least-element membership supplies the actual four-dimensional witness.",
+      "definitions": "Eta is the supremum of unit scores, while violation requires an actual score above the cast independence number.",
+      "dependencies": "The independence-number equality fixes the threshold and each unit-state score is bounded by eight.",
+      "hypotheses": "The same unit-length and edge orthogonality constraints apply to the four-dimensional family.",
+      "nonvacuity": "Membership of four in the violating dimensions supplies a real realization and unit state in that dimension.",
+      "quantifiers": "For each graph there is a real four-dimensional realization with a strictly violating unit state.",
+      "scope_and_credit": "The original table lists dimension four as indicated and the fixed Trureturing proof records exact witnesses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound excludes all natural dimensions through three and an actual violation includes dimension four.",
+      "clause": "least-violation-dimension",
+      "conclusion": "The minimum dimension with a strict violation is four.",
+      "definitions": "The set comprises natural dimensions admitting a realization and a unit score above the graph independence number.",
+      "dependencies": "A bounded score supremum exceeds the threshold exactly when some score exceeds it in dimensions admitting a realization.",
+      "hypotheses": "The existential family and state both lie in the real Euclidean space of the same dimension.",
+      "nonvacuity": "Four is a member of the set by the least-element assertion itself.",
+      "quantifiers": "For each graph four belongs to the set of violating dimensions and is at most every member.",
+      "scope_and_credit": "Equation twenty-five defines the minimum and the two daggered cases supply the original question scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7ce5fb73033aa27e972cb614fe2df93b4bfd9037dad6b499d9f02d054403fd2a",
+  "repository": "lean4human/L4H-20261210-234238-9039-WagnerAndRankFiveGraphsNeedDimensionFour",
+  "reviewer_operation": "site-review-hbXUc9xtNS5N4ELQoGWHW-ywDxCN4q53bFbCOagi0yo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two labeled edge sets match Table VI and both independence numbers match Table I. Equations twelve and thirteen give the score model and equation twenty-five fixes the first dimension with a strict violation. Section IV D and the Table V part a dagger identify the two unresolved upper bounds. Both cases are preserved together with all-state homogeneity, attainment, strict four-dimensional violation and minimality.",
+  "source_digest": "c156081c9bff9d1810eb2dbbb1fdda6f060c073ab5c250a3125d2c315115085a",
+  "target_id": "proposition"
+}
