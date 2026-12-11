@@ -24,6 +24,30 @@
           "value": "证明实三维的最优上界，并给出实四维的违背见证，从而严格确定论文维数分类中带匕首标记的两项。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero state has zero score. Dimension zero admits no realization. The bound includes dimension three and equality at three is nonviolating.",
+        "correspondence": {
+          "conclusion": "Both graphs have independence number three, a homogeneous upper bound through dimension three, an attained qutrit value of three, a strict four-dimensional violation and least violation dimension four.",
+          "correspondence": "The frozen target applies all conclusions to each labeled graph. Greatestness gives attainment and leastness gives the four-dimensional witness and minimality.",
+          "definitions": "Equations twelve and thirteen give the best real unit-state score via the Rayleigh quotient. Equation twenty-five gives the first strict violation dimension and Table VI fixes the edge lists.",
+          "hypotheses": "Each vertex receives a real unit vector and every edge requires orthogonality. Nonadjacent pairs have no additional constraints.",
+          "reviewer": "site-review-hbXUc9xtNS5N4ELQoGWHW-ywDxCN4q53bFbCOagi0yo",
+          "scope": "The target resolves the two daggered real upper-bound cases from the original paper. Ranks two and four give separate numerical observations about different graphs.",
+          "source_statement": "Section IV D calls for a Wagner three-dimensional upper bound. The Table V part a dagger explicitly identifies the same gap for rank five."
+        },
+        "dependencies": "The source correspondence uses the Rayleigh quotient, quadratic homogeneity and the equivalence between a strict supremum threshold and some attained score above the threshold in the bounded score set.",
+        "domains": "Vertices have eight finite labels and dimensions are natural numbers. The common Euclidean space is real, and attainment and violation each require a norm-one state.",
+        "evidence": {
+          "audit_sha256": "647732cc661ac9cf165f954c15658de56eb35ec3b07a3e2384e2c594f3b5b7f2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7ce5fb73033aa27e972cb614fe2df93b4bfd9037dad6b499d9f02d054403fd2a"
+        },
+        "nonvacuity": "Greatest-element membership gives a score of three in dimension three, and least-element membership gives a strictly violating unit-state score in dimension four for each graph.",
+        "preparer": "site-publication-e2cd5211900ae522acb59afb6addc29059e961bc",
+        "reviewer": "site-review-hbXUc9xtNS5N4ELQoGWHW-ywDxCN4q53bFbCOagi0yo",
+        "source_sha256": "c156081c9bff9d1810eb2dbbb1fdda6f060c073ab5c250a3125d2c315115085a",
+        "target_digest": "fe597c33ab99ba1ac8ac796062f76b6735ba482b0b583086a61ba776e5739acd"
+      },
       "source": {
         "authors": [
           "Uğur Tamer",
@@ -38,7 +62,7 @@
         "revision": "e2cd5211900ae522acb59afb6addc29059e961bc",
         "sha256": "c156081c9bff9d1810eb2dbbb1fdda6f060c073ab5c250a3125d2c315115085a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fe597c33ab99ba1ac8ac796062f76b6735ba482b0b583086a61ba776e5739acd"
     }
   }
